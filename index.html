@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="app-version" content="5.2.3">
+  <meta name="app-version" content="5.2.4">
   <meta name="description" content="Pruebas de transformadores: índice horario, TTR, aislamiento, resistencia de devanados e informe con fotos.">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -254,7 +254,7 @@ iframe{display:block;width:100%;border:0;background:transparent}
       <button type="button" data-modo="manual" aria-pressed="true">Manual</button>
       <button type="button" data-modo="auto" aria-pressed="false">Automático (fotos guiadas)</button>
     </div>
-    <div id="ver">v5.2.3 · 2026-11-06</div>
+    <div id="ver">v5.2.4 · 2026-12-16</div>
   </div>
   <div id="view">
     <div id="frames">
@@ -274,6 +274,7 @@ iframe{display:block;width:100%;border:0;background:transparent}
               <div><label for="emp_nit">NIT</label><input id="emp_nit" type="text"></div>
               <div><label for="emp_tel">Teléfono</label><input id="emp_tel" type="text" inputmode="tel"></div>
               <div class="full"><label for="emp_dir">Dirección</label><input id="emp_dir" type="text"></div>
+              <div class="full"><label for="emp_email">Correo para el pie de página</label><input id="emp_email" type="email" placeholder="correo@empresa.com"><small>Este correo sale abajo en todas las hojas del informe.</small></div>
             </div>
           </div>
           <div class="fs">
@@ -369,9 +370,9 @@ var TRS={
 };
 var tipo="3",sel=["H","T"],repMode=false,frames={},panes={};
 var MODO="manual";try{if(LS.getItem("unif_modo")==="auto")MODO="auto";}catch(e){}
-var APP_VERSION={v:"5.2.3",fecha:"2026-11-06"};
+var APP_VERSION={v:"5.2.4",fecha:"2026-12-16"};
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-var EMP={nom:"",nit:"",dir:"",tel:"",logo:""};
+var EMP={nom:"",nit:"",dir:"",tel:"",email:"",logo:""};
 function $(id){return document.getElementById(id);}
 try{
   var st=LS.getItem("unif_tipo3");if(st&&TRS[st])tipo=st;
@@ -429,9 +430,10 @@ function previewLogo(){
 try{
   var e0=JSON.parse(LS.getItem("unif_emp3")||"null");
   if(e0){for(var kk in EMP){if(e0[kk]!==undefined)EMP[kk]=e0[kk];}}
+  if(!e0||e0.email===undefined){if(/DIAZA/i.test(EMP.nom||""))EMP.email="diazaingenieria@gmail.com";}
 }catch(e){}
-$("emp_nom").value=EMP.nom;$("emp_nit").value=EMP.nit;$("emp_dir").value=EMP.dir;$("emp_tel").value=EMP.tel;previewLogo();
-[["emp_nom","nom"],["emp_nit","nit"],["emp_dir","dir"],["emp_tel","tel"]].forEach(function(p){
+$("emp_nom").value=EMP.nom;$("emp_nit").value=EMP.nit;$("emp_dir").value=EMP.dir;$("emp_tel").value=EMP.tel;$("emp_email").value=EMP.email;previewLogo();
+[["emp_nom","nom"],["emp_nit","nit"],["emp_dir","dir"],["emp_tel","tel"],["emp_email","email"]].forEach(function(p){
   $(p[0]).addEventListener("input",function(){EMP[p[1]]=$(p[0]).value;saveEmp();if(repMode)buildReport();});
 });
 $("emp_logo").addEventListener("change",function(e){
@@ -627,12 +629,14 @@ function actualizarPrintHeader(){
   if(typeof CONS==="undefined"||!CONS)return;
   var num=consec(),cli=inf("ri_cli")||"";
   var top=("INFORME "+num+(cli?" · "+cli:"")).toUpperCase();
+  var em=String(EMP.email||"").trim();
+  var bottom=em?'content:"'+cssEscPrint(em)+'";font-size:8pt;color:#333;':'content:none;';
   var logo=window.__logoPrint||"";
   var left=logo?('content:url("'+logo+'");'):'content:"DIAZA INGENIERÍA";font-size:10pt;font-weight:700;color:#0f7a5c;';
   st.textContent='@page{size:A4;margin:22mm 12mm 18mm 12mm;'+
     '@top-left{'+left+'}'+
     '@top-center{content:"'+cssEscPrint(top)+'";font-size:9pt;color:#333;}'+
-    '@bottom-left{content:"diazaingenieria@gmail.com";font-size:8pt;color:#333;}'+
+    '@bottom-left{'+bottom+'}'+
     '@bottom-right{content:"Página " counter(page) " de " counter(pages);font-size:8pt;color:#333;}'+
     '}@page:first{margin:12mm 12mm 14mm 12mm;@top-left{content:none}@top-center{content:none}}';
 }

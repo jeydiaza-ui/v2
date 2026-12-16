@@ -1,5 +1,12 @@
 # Cambios
 
+## v5.2.4 — 2026-12-16
+
+- **Correo de la empresa en Datos de la empresa:** se agregó el campo “Correo para el pie de página”.
+- El pie de todas las hojas usa ese correo. Si queda vacío, no imprime ningún correo; ya no sale `diazaingenieria@gmail.com` fijo.
+- Al actualizar, si la empresa guardada es DIAZA y no tenía correo, se completa con `diazaingenieria@gmail.com`; para otra empresa queda vacío para que pongas el suyo.
+- Caché `transformadores-pwa-v5.2.4-2026-12-16` y versión visible 5.2.4.
+
 ## v5.2.3 — 2026-11-07
 
 - **Una sección por hoja:** hoja 1 índice/cliente/equipo; hoja 2 TTR con sus fotos; hoja 3 Devanados con sus fotos; hoja 4 AFQ/PCB; fotos adicionales solas al final.

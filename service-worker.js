@@ -1,7 +1,7 @@
-/* Pruebas de Transformadores — service worker v5.2.3 (2026-11-07)
+/* Pruebas de Transformadores — service worker v5.2.4 (2026-12-16)
    Estrategia: primero la red (para recibir versiones nuevas) y, sin internet,
    la copia guardada. Solo se guardan respuestas del mismo origen. */
-const CACHE_NAME = "transformadores-pwa-v5.2.3-2026-11-07";
+const CACHE_NAME = "transformadores-pwa-v5.2.4-2026-12-16";
 const APP_SHELL = [
   "./",
   "./index.html",
