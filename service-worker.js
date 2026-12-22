@@ -1,7 +1,7 @@
-/* Pruebas de Transformadores — service worker v5.3.0 (2026-12-21)
+/* Pruebas de Transformadores — service worker v5.3.1 (2026-12-21)
    Estrategia: primero la red (para recibir versiones nuevas) y, sin internet,
    la copia guardada. Solo se guardan respuestas del mismo origen. */
-const CACHE_NAME = "transformadores-pwa-v5.3.0-2026-12-21";
+const CACHE_NAME = "transformadores-pwa-v5.3.1-2026-12-21";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", event => {
   // Navegación: red primero; sin internet, el index guardado.
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req,{cache:"reload"})
         .then(res => {
           if (res && res.status === 200) {
             const copy = res.clone();

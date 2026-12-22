@@ -257,6 +257,7 @@ iframe{display:block;width:100%;border:0;background:transparent}
       <button type="button" data-k="T" aria-pressed="false">TTR</button>
       <button type="button" data-k="A" aria-pressed="false">Aislamiento</button>
       <button type="button" data-k="D" aria-pressed="false">Devanados</button>
+      <button type="button" data-k="G" aria-pressed="false">Tierra</button>
       <button type="button" data-k="O" aria-pressed="false">Aceite</button>
       <button type="button" data-k="ALL" aria-pressed="false">Todas</button>
       <button type="button" data-k="REP" aria-pressed="false">Informe</button>
@@ -383,7 +384,7 @@ var TRS={
 };
 var tipo="3",sel=["H","T"],repMode=false,frames={},panes={};
 var MODO="manual";try{if(LS.getItem("unif_modo")==="auto")MODO="auto";}catch(e){}
-var APP_VERSION={v:"5.3.0",fecha:"2026-12-21"};
+var APP_VERSION={v:"5.3.1",fecha:"2026-12-21"};
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 var EMP={nom:"",nit:"",dir:"",tel:"",email:"",logo:""};
 function $(id){return document.getElementById(id);}
@@ -1816,7 +1817,7 @@ aplicarUltimoCliente();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js").catch(function () {});
+    navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"}).then(function(reg){try{reg.update();}catch(e){}}).catch(function () {});
   });
 }
 </script>

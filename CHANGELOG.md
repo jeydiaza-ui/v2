@@ -1,5 +1,11 @@
 # Cambios
 
+## v5.3.1 — 2026-12-21
+
+- **Corrección:** faltaba el botón **Tierra** en la selección de pruebas del modo manual; por eso Puesta a tierra solo aparecía en el asistente automático. Ya está disponible en manual, en celular y escritorio.
+- El service worker ahora fuerza la navegación sin caché HTTP y el registro comprueba actualizaciones con `updateViaCache: "none"`, para que las versiones nuevas se vean con mayor prontitud.
+- Caché `transformadores-pwa-v5.3.1-2026-12-21` y versión visible 5.3.1.
+
 ## v5.3.0 — 2026-12-21
 
 - **Nueva prueba: Sistema de puesta a tierras** (método de caída de potencial al 62 %, tres picas E/P/C), seleccionable en modo manual y automático.
