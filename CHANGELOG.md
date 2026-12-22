@@ -1,5 +1,18 @@
 # Cambios
 
+## v5.3.0 — 2026-12-21
+
+- **Nueva prueba: Sistema de puesta a tierras** (método de caída de potencial al 62 %, tres picas E/P/C), seleccionable en modo manual y automático.
+- Configuración física: malla, una sola pica o varias picas (triángulo/cuadrado).
+- Tipo de instalación: subestación AT/EAT, subestación MT, residencial unifamiliar, residencial multifamiliar, comercial/industrial, antenas/torres, protección contra rayos, equipos electrónicos/sensibles, estructuras/torrecillas u otro valor de diseño.
+- **Tabla de referencia no editable** de resistencia de puesta a tierra: RETIE 2024 Tabla 3.12.3.a, con 1 Ω para subestación AT/EAT, 10 Ω para subestación MT, 20 Ω para estructuras con cable de guarda, 25 Ω para punto neutro de acometida BT, 10 Ω para rayos y equipos sensibles; antenas con ANSI/TIA-222-G (10 Ω). El criterio se asigna automáticamente; solo “Otro” permite valor de diseño.
+- Observación por defecto según la configuración; incluye observación editable y **dictamen técnico largo**.
+- Fotos adicionales anexas a las observaciones, aparte de las fotos de la prueba; se guardan en el informe y en el JSON.
+- El asistente automático pide tres lecturas de R y permite configurar tipo de sistema, tipo de instalación, distancia y profundidad.
+- **Informe:** la sección de puesta a tierra incluye el esquema, la tabla de referencia y el dictamen; una sola prueba conserva el encabezado completo en la primera hoja y las pruebas múltiples mantienen el encabezado con logo, informe y cliente en las hojas siguientes.
+- **Impresión Nuvia:** se aplicó la paginación compacta de pruebas (TTR, aislamiento, devanados, aceite y fotos) para dejar el informe de 8 páginas; los ajustes de una sección no afectan a las demás.
+- Caché `transformadores-pwa-v5.3.0-2026-12-21` y versión visible 5.3.0.
+
 ## v5.2.4 — 2026-12-16
 
 - **Correo de la empresa en Datos de la empresa:** se agregó el campo “Correo para el pie de página”.

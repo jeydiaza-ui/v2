@@ -1,4 +1,4 @@
-# Pruebas de Transformadores — v2 (5.1.0)
+# Pruebas de Transformadores — v2 (5.3.0)
 
 Aplicación web para registrar y documentar pruebas de transformadores en campo:
 
@@ -6,10 +6,11 @@ Aplicación web para registrar y documentar pruebas de transformadores en campo:
 - **Relación de transformación (TTR / red)**.
 - **Resistencia de aislamiento**.
 - **Resistencia de devanados**.
+- **Sistema de puesta a tierras** (método de caída de potencial al 62 %, tres picas E/P/C): configuración malla, una pica o varias picas; tipo de instalación (subestación, residencial, comercial, antenas, rayos, equipos sensibles, estructuras u otro); tabla de referencia RETIE 2024; dictamen técnico; manual y automático.
 - **Pruebas de aceite AFQ y PCB** (PDF de laboratorio convertido a imágenes o formato propio).
 - **Informe** con datos del cliente y del equipo, tablas, fotos, observaciones, impresión a PDF y exportación JSON.
 
-Versión actual: **5.2.4** (2026-12-16).
+Versión actual: **5.3.0** (2026-12-21).
 
 - App publicada: <https://jeydiaza-ui.github.io/v2/>
 - Repositorio: <https://github.com/jeydiaza-ui/v2>
@@ -27,6 +28,7 @@ Versión actual: **5.2.4** (2026-12-16).
 
 - Vista previa al tocar una foto.
 - Recuadros uniformes al imprimir, sin cortes entre páginas.
+- En Puesta a tierra hay fotos de la prueba y fotos adicionales anexas a las observaciones.
 - Exportar JSON incluye las fotos y lecturas actuales.
 
 ## Datos
