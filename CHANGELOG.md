@@ -1,5 +1,12 @@
 # Cambios
 
+## v5.3.2 — 2026-12-23
+
+- **Impresión de puesta a tierra con reglas fijas:** hoja 1 encabezado y descripción; hoja 2 todas las tablas completas; dictamen técnico solo en su hoja; fotos de prueba y adicionales agrupadas en una hoja o repartidas equilibradamente en dos.
+- Los cuadros de tierra ya no se parten entre hojas.
+- Etiqueta de versión visible actualizada a 5.3.2.
+- Caché `transformadores-pwa-v5.3.2-2026-12-23`.
+
 ## v5.3.1 — 2026-12-21
 
 - **Corrección:** faltaba el botón **Tierra** en la selección de pruebas del modo manual; por eso Puesta a tierra solo aparecía en el asistente automático. Ya está disponible en manual, en celular y escritorio.
